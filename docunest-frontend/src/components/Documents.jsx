@@ -5,7 +5,7 @@ import {
     DOCUMENT_LIMITS,
     DOCUMENT_STATUSES,
     validateDocumentForm,
-} from '../utils/validation/document';
+} from '../validations/document.validation';
 import { Plus, Search, SlidersHorizontal, FileText, Trash2, Edit3, Eye, X, Upload, Image, File, ChevronLeft, ChevronRight, ArrowUpDown, CheckCircle, Archive, Download, Loader, RefreshCw, } from 'lucide-react';
 
 const statusConfig = {

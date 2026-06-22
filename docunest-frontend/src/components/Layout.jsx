@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import Dashboard from './Dashboard';
 import Documents from './Documents';
-import SettingsPage from '../pages/Settings';
+import SettingsPage from './Settings';
 import { BookOpen, LayoutDashboard, FileText, Settings as SettingsIcon, LogOut, Menu, X, Loader } from 'lucide-react';
 const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },

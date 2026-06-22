@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { doFetchLogin } from '../../actions/auth/auth.action';
 import { useAuth } from '../../context/AuthContext';
-import { validateLoginForm as validateLoginFields } from '../../utils/validation/auth';
+import { validateLoginForm as validateLoginFields } from '../../validations/auth.validation';
 
 export function useLoginHook() {
   const navigate = useNavigate();

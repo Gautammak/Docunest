@@ -1,10 +1,4 @@
-/**
- * Reusable validation utilities for form fields
- */
 export const validators = {
-    /**
-     * Validate email format
-     */
     email: (email = '') => {
         const trimmed = email.trim();
         if (!trimmed) {
@@ -16,12 +10,14 @@ export const validators = {
         }
         return { valid: true };
     },
+
     requiredPassword: (password, label = 'Password') => {
         if (!password) {
             return { valid: false, error: `${label} is required` };
         }
         return { valid: true };
     },
+
     strongPassword: (password, label = 'Password') => {
         if (!password) {
             return { valid: false, error: `${label} is required` };
@@ -43,9 +39,7 @@ export const validators = {
         }
         return { valid: true };
     },
-    /**
-     * Validate confirm password matches
-     */
+
     confirmPassword: (password, confirm) => {
         if (!confirm) {
             return { valid: false, error: 'Please confirm your password' };
@@ -55,22 +49,12 @@ export const validators = {
         }
         return { valid: true };
     },
-    /**
-     * Check if password contains uppercase letter
-     */
+
     hasUpperCase: (password) => /[A-Z]/.test(password),
-    /**
-     * Check if password contains lowercase letter
-     */
     hasLowerCase: (password) => /[a-z]/.test(password),
-    /**
-     * Check if password contains number
-     */
     hasNumber: (password) => /[0-9]/.test(password),
-    /**
-     * Check if password contains special character
-     */
     hasSpecialChar: (password) => /[!@#$%^&*]/.test(password),
+
     otp: (otp) => {
         if (!otp?.trim()) {
             return { valid: false, error: 'OTP is required' };

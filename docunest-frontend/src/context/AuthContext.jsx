@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { toast } from 'react-toastify';
-import { loginAPI, logoutAPI, forgotPasswordAPI, verifyOtpAPI, resetPasswordAPI } from '../utils/api/auth';
+import { loginAPI, logoutAPI, forgotPasswordAPI, verifyOtpAPI, resetPasswordAPI } from '../actions/auth/auth.action';
 const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(() => {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { doFetchVerifyOtp } from '../../actions/auth/auth.action';
-import { validateOtpForm } from '../../utils/validation/auth';
+import { validateOtpForm } from '../../validations/auth.validation';
 
 export const useVerifyOtpHook = () => {
   const [isLoading, setIsLoading] = useState(false);

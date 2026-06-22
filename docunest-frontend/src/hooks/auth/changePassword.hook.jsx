@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { doFetchChangePassword } from '../../actions/auth/auth.action';
-import { validators } from '../../utils/validation/validators';
+import { validateChangePasswordForm } from '../../validations/auth.validation';
 
 export function useChangePasswordHook() {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -12,29 +12,13 @@ export function useChangePasswordHook() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validate = () => {
-    const errs = {};
-
-    if (!currentPassword) {
-      errs.currentPassword = 'Current password is required';
-    }
-
-    const passwordValidation = validators.strongPassword(newPassword, 'New password');
-    if (!passwordValidation.valid) {
-      errs.newPassword = passwordValidation.error;
-    }
-
-    if (!confirmPassword) {
-      errs.confirmPassword = 'Please confirm your password';
-    } else if (newPassword !== confirmPassword) {
-      errs.confirmPassword = 'Passwords do not match';
-    }
-
-    if (currentPassword && newPassword && currentPassword === newPassword) {
-      errs.newPassword = 'New password must be different from current';
-    }
-
-    setErrors(errs);
-    return Object.keys(errs).length === 0;
+    const validation = validateChangePasswordForm({
+      currentPassword,
+      newPassword,
+      confirmPassword,
+    });
+    setErrors(validation.errors);
+    return validation.valid;
   };
 
   const clearFieldError = (field) => {

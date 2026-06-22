@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { doFetchForgotPassword } from '../../actions/auth/auth.action';
-import { validateEmailForm } from '../../utils/validation/auth';
+import { validateEmailForm } from '../../validations/auth.validation';
 
 export const useForgotPasswordHook = () => {
   const [isLoading, setIsLoading] = useState(false);

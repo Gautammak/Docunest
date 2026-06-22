@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { FileText, Clock, CheckCircle, Archive, TrendingUp, Edit3, Loader } from 'lucide-react';
-import { getDocumentDashboardAPI } from '../utils/api/documents';
+import { getDocumentDashboardAPI } from '../actions/document/document.action';
 
 const emptyDashboard = {
     stats: {

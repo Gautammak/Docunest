@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { doFetchResetPassword } from '../../actions/auth/auth.action';
-import { validators } from '../../utils/validation/validators';
+import {
+  getPasswordStrength,
+  validateResetPasswordForm,
+} from '../../validations/auth.validation';
 
 export const useResetPasswordHook = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -17,16 +20,7 @@ export const useResetPasswordHook = () => {
   });
 
   const calculatePasswordStrength = (password) => {
-    const messages = [
-      { text: 'At least 8 characters', valid: password.length >= 8 },
-      { text: 'One uppercase letter', valid: validators.hasUpperCase(password) },
-      { text: 'One lowercase letter', valid: validators.hasLowerCase(password) },
-      { text: 'One number', valid: validators.hasNumber(password) },
-      { text: 'One special character (!@#$%^&*)', valid: validators.hasSpecialChar(password) },
-    ];
-    const score = messages.filter((message) => message.valid).length;
-
-    setPasswordStrength({ score, messages });
+    setPasswordStrength(getPasswordStrength(password));
   };
 
   const handleInputChange = (e) => {
@@ -46,29 +40,9 @@ export const useResetPasswordHook = () => {
   };
 
   const validateForm = () => {
-    const newErrors = {};
-
-    if (!formData.oldPassword) {
-      newErrors.oldPassword = 'Current password is required';
-    }
-
-    const passwordValidation = validators.strongPassword(formData.newPassword, 'New password');
-    if (!passwordValidation.valid) {
-      newErrors.newPassword = passwordValidation.error;
-    }
-
-    if (!formData.confirmPassword) {
-      newErrors.confirmPassword = 'Please confirm your password';
-    } else if (formData.newPassword !== formData.confirmPassword) {
-      newErrors.confirmPassword = 'Passwords do not match';
-    }
-
-    if (formData.oldPassword && formData.newPassword === formData.oldPassword) {
-      newErrors.newPassword = 'New password must be different from old password';
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    const validation = validateResetPasswordForm(formData);
+    setErrors(validation.errors);
+    return validation.valid;
   };
 
   const handleResetPassword = async (email, otp) => {

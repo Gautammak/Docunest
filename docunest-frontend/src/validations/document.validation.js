@@ -20,8 +20,8 @@ export const DOCUMENT_LIMITS = {
 
 export const validateDocumentForm = (form) => {
     const errors = {};
-    const title = form.title.trim();
-    const content = form.content.trim();
+    const title = form.title?.trim() || '';
+    const content = form.content?.trim() || '';
 
     if (!title) {
         errors.title = 'Title is required';

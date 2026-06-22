@@ -5,7 +5,7 @@ import {
   deleteDocumentAPI,
   listDocumentsAPI,
   updateDocumentAPI,
-} from '../utils/api/documents';
+} from '../actions/document/document.action';
 
 const DEFAULT_PAGINATION = {
   page: 1,
