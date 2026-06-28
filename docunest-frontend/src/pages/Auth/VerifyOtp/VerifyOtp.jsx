@@ -2,6 +2,7 @@ import { BookOpen, Loader, ArrowLeft, Lock } from 'lucide-react';
 import { useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import useVerifyOtpHook from '../../../hooks/auth/verifyOtp.hook';
+import Input from '../../../components/Input';
 import styles from './VerifyOtp.module.css';
 
 export default function VerifyOTP() {
@@ -90,26 +91,23 @@ export default function VerifyOTP() {
           )}
 
           <form onSubmit={handleSubmit} className={styles.form}>
-            <div className={styles.formGroup}>
-              <label className={styles.label}>OTP Code</label>
-              <div className={styles.inputWrapper}>
-                <Lock className={styles.inputIcon} />
-                <input
-                  type="text"
-                  value={otp}
-                  onChange={handleOtpChange}
-                  disabled={isLoading || timeLeft === 0}
-                  maxLength="6"
-                  className={`${styles.input} ${styles.otpInput} ${error ? styles.inputError : ''}`}
-                  placeholder="000000"
-                />
-              </div>
-              {error && (
-                <p className={styles.errorMessage}>
-                  <span>•</span> {error}
-                </p>
-              )}
-            </div>
+            <Input
+              label="OTP Code"
+              type="text"
+              value={otp}
+              onChange={handleOtpChange}
+              disabled={isLoading || timeLeft === 0}
+              maxLength="6"
+              error={error}
+              placeholder="000000"
+              icon={Lock}
+              className={`${styles.input} ${styles.otpInput} ${error ? styles.inputError : ''}`}
+              labelClassName={styles.label}
+              wrapperClassName={styles.formGroup}
+              inputWrapperClassName={styles.inputWrapper}
+              iconClassName={styles.inputIcon}
+              errorClassName={styles.errorMessage}
+            />
 
             <button type="submit" disabled={isLoading || timeLeft === 0} className={styles.submitButton}>
               {isLoading && <Loader className={styles.buttonSpinner} />}

@@ -1,22 +1,13 @@
-export const DOCUMENT_CATEGORIES = [
-    'Onboarding',
-    'Technical',
-    'Security',
-    'Administration',
-    'Writing',
-    'Support',
-];
-
-export const DOCUMENT_STATUSES = ['published', 'draft', 'archived'];
-
-export const DOCUMENT_LIMITS = {
-    titleMin: 3,
-    titleMax: 120,
-    contentMin: 10,
-    contentMax: 20000,
-    imageMaxBytes: 5 * 1024 * 1024,
-    fileMaxBytes: 10 * 1024 * 1024,
-};
+export {
+    DOCUMENT_CATEGORIES,
+    DOCUMENT_LIMITS,
+    DOCUMENT_STATUSES,
+} from '../constants';
+import {
+    DOCUMENT_CATEGORIES,
+    DOCUMENT_LIMITS,
+    DOCUMENT_STATUSES,
+} from '../constants';
 
 export const validateDocumentForm = (form) => {
     const errors = {};

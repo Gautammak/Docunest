@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
-import useChangePasswordHook from '../hooks/auth/changePassword.hook';
+import { useAuth } from '../../context/AuthContext';
+import useSettingHook from '../../hooks/Settings/settingHooks';
 import { Lock, Eye, EyeOff, Shield, CheckCircle2, Loader } from 'lucide-react';
+import Input from '../../components/Input';
+import Button from '../../components/Button';
 
 export default function Settings() {
     const { user } = useAuth();
@@ -20,23 +22,29 @@ export default function Settings() {
         setConfirmPassword,
         clearFieldError,
         handleChangePassword,
-    } = useChangePasswordHook();
+    } = useSettingHook();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         await handleChangePassword();
     };
-    const passwordField = (label, value, onChange, show, toggleShow, errorKey, placeholder) => (<div>
-      <label className="block text-sm font-medium text-slate-300 mb-1.5">{label}</label>
-      <div className="relative">
-        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500"/>
-        <input type={show ? 'text' : 'password'} value={value} disabled={isSubmitting} onChange={(e) => { onChange(e.target.value); clearFieldError(errorKey); }} className={`w-full pl-10 pr-10 py-2.5 bg-white/5 border rounded-lg text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 transition disabled:cursor-not-allowed disabled:opacity-60 ${errors[errorKey] ? 'border-red-500/50' : 'border-white/10'}`} placeholder={placeholder}/>
-        <button type="button" onClick={toggleShow} disabled={isSubmitting} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition disabled:cursor-not-allowed disabled:opacity-60">
-          {show ? <EyeOff className="w-4 h-4"/> : <Eye className="w-4 h-4"/>}
-        </button>
-      </div>
-      {errors[errorKey] && <p className="mt-1 text-xs text-red-400">{errors[errorKey]}</p>}
-    </div>);
+    const passwordField = (label, value, onChange, show, toggleShow, errorKey, placeholder) => (
+      <Input
+        label={label}
+        type={show ? 'text' : 'password'}
+        value={value}
+        disabled={isSubmitting}
+        onChange={(e) => {
+          onChange(e.target.value);
+          clearFieldError(errorKey);
+        }}
+        error={errors[errorKey]}
+        placeholder={placeholder}
+        icon={Lock}
+        suffixIcon={show ? EyeOff : Eye}
+        onSuffixClick={toggleShow}
+      />
+    );
     return (<div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-white">Settings</h1>
@@ -73,10 +81,10 @@ export default function Settings() {
           {passwordField('Confirm New Password', confirmPassword, setConfirmPassword, showConfirm, () => setShowConfirm(!showConfirm), 'confirmPassword', 'Confirm new password')}
 
           <div className="pt-2">
-            <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-medium rounded-lg transition-colors disabled:cursor-not-allowed disabled:opacity-60">
+            <Button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-medium rounded-lg transition-colors disabled:cursor-not-allowed disabled:opacity-60">
               {isSubmitting && <Loader className="w-4 h-4 animate-spin"/>}
               {isSubmitting ? 'Updating...' : 'Update Password'}
-            </button>
+            </Button>
           </div>
         </form>
 

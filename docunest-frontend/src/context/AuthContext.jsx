@@ -59,7 +59,6 @@ export function AuthProvider({ children }) {
         setError(null);
         try {
             const response = await logoutAPI();
-            await new Promise((resolve) => setTimeout(resolve, 2000));
             toast.success(response?.message || 'Logout successful');
         }
         catch (err) {

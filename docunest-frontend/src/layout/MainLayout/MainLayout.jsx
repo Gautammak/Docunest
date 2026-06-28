@@ -1,15 +1,12 @@
 import { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
-import Dashboard from './Dashboard';
-import Documents from './Documents';
-import SettingsPage from './Settings';
-import { BookOpen, LayoutDashboard, FileText, Settings as SettingsIcon, LogOut, Menu, X, Loader } from 'lucide-react';
-const navItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'documents', label: 'Documents', icon: FileText },
-    { id: 'settings', label: 'Settings', icon: SettingsIcon },
-];
-export default function Layout() {
+import { useAuth } from '../../context/AuthContext';
+import Button from '../../components/Button';
+import { MAIN_NAV_ITEMS } from '../../constants';
+import Dashboard from '../../pages/Dashboard';
+import Documents from '../../pages/Documents';
+import SettingsPage from '../../pages/Settings';
+import { BookOpen, LogOut, Menu, X, Loader } from 'lucide-react';
+export default function MainLayout() {
     const { user, logout, isLoading } = useAuth();
     const [activeTab, setActiveTab] = useState('dashboard');
     const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -39,12 +36,12 @@ export default function Layout() {
         </div>
 
         <nav className="flex-1 p-3 space-y-1">
-          {navItems.map((item) => (<button key={item.id} onClick={() => { setActiveTab(item.id); setSidebarOpen(false); }} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${activeTab === item.id
+          {MAIN_NAV_ITEMS.map((item) => (<Button key={item.id} onClick={() => { setActiveTab(item.id); setSidebarOpen(false); }} className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${activeTab === item.id
                 ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/20'
                 : 'text-slate-400 hover:bg-white/5 hover:text-white border border-transparent'}`}>
               <item.icon className="w-4 h-4"/>
               {item.label}
-            </button>))}
+            </Button>))}
         </nav>
 
         <div className="p-3 border-t border-white/10">
@@ -52,10 +49,10 @@ export default function Layout() {
             <p className="text-sm text-white truncate">{user?.name}</p>
             <p className="text-xs text-slate-500 truncate">{user?.email}</p>
           </div>
-          <button onClick={logout} disabled={isLoading} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-red-400 hover:bg-red-500/10 transition border border-transparent disabled:cursor-not-allowed disabled:opacity-60">
+          <Button onClick={logout} disabled={isLoading} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-red-400 hover:bg-red-500/10 transition border border-transparent disabled:cursor-not-allowed disabled:opacity-60">
             <LogOut className="w-4 h-4"/>
             {isLoading ? 'Signing out...' : 'Sign Out'}
-          </button>
+          </Button>
         </div>
       </aside>
 
@@ -64,9 +61,9 @@ export default function Layout() {
         {/* Top Bar */}
         <header className="sticky top-0 z-30 bg-slate-900/80 backdrop-blur-xl border-b border-white/10">
           <div className="flex items-center justify-between px-4 lg:px-6 py-3">
-            <button onClick={() => setSidebarOpen(true)} className="lg:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition">
+            <Button onClick={() => setSidebarOpen(true)} className="lg:hidden p-2 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition">
               <Menu className="w-5 h-5"/>
-            </button>
+            </Button>
             <div className="hidden lg:block"/>
             <div className="flex items-center gap-2">
               <span className="text-xs text-slate-500 hidden sm:block">{user?.name}</span>
@@ -90,8 +87,8 @@ export default function Layout() {
       </div>
 
       {/* Mobile close button */}
-      {sidebarOpen && (<button onClick={() => setSidebarOpen(false)} className="fixed top-3 right-3 z-50 lg:hidden p-2 bg-slate-800 text-white rounded-lg border border-white/10">
+      {sidebarOpen && (<Button onClick={() => setSidebarOpen(false)} className="fixed top-3 right-3 z-50 lg:hidden p-2 bg-slate-800 text-white rounded-lg border border-white/10">
           <X className="w-5 h-5"/>
-        </button>)}
+        </Button>)}
     </div>);
 }

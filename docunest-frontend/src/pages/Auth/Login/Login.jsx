@@ -1,6 +1,7 @@
 import { BookOpen, Eye, EyeOff, Lock, Mail, Loader } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import useLoginHook from '../../../hooks/auth/login.hook';
+import Input from '../../../components/Input';
 import styles from './Login.module.css';
 
 export default function Login() {
@@ -43,55 +44,44 @@ export default function Login() {
             }}
             className={styles.loginForm}
           >
-            <div className={styles.formGroup}>
-              <label className={styles.label}>Email</label>
-              <div className={styles.inputWrapper}>
-                <Mail className={styles.inputIcon} />
-                <input
-                  type="email"
-                  name="email"
-                  value={loginData?.email || ''}
-                  onChange={handleInputChange}
-                  disabled={isLoading}
-                  className={`${styles.input} ${validateMessages?.email ? styles.inputError : ''}`}
-                  placeholder="Enter your email"
-                />
-              </div>
-              {validateMessages?.email && (
-                <p className={styles.errorMessage}>
-                  <span>•</span> {validateMessages.email}
-                </p>
-              )}
-            </div>
+            <Input
+              label="Email"
+              type="email"
+              name="email"
+              value={loginData?.email || ''}
+              onChange={handleInputChange}
+              disabled={isLoading}
+              error={validateMessages?.email}
+              placeholder="Enter your email"
+              icon={Mail}
+              className={`${styles.input} ${validateMessages?.email ? styles.inputError : ''}`}
+              labelClassName={styles.label}
+              wrapperClassName={styles.formGroup}
+              inputWrapperClassName={styles.inputWrapper}
+              iconClassName={styles.inputIcon}
+              errorClassName={styles.errorMessage}
+            />
 
-            <div className={styles.formGroup}>
-              <label className={styles.label}>Password</label>
-              <div className={styles.inputWrapper}>
-                <Lock className={styles.inputIcon} />
-                <input
-                  type={isViewPassword ? 'text' : 'password'}
-                  name="password"
-                  value={loginData?.password || ''}
-                  onChange={handleInputChange}
-                  disabled={isLoading}
-                  className={`${styles.input} ${validateMessages?.password ? styles.inputError : ''}`}
-                  placeholder="Enter your password"
-                />
-                <button
-                  type="button"
-                  onClick={handleIsViewPassword}
-                  disabled={isLoading}
-                  className={styles.togglePassword}
-                >
-                  {isViewPassword ? <EyeOff className={styles.icon} /> : <Eye className={styles.icon} />}
-                </button>
-              </div>
-              {validateMessages?.password && (
-                <p className={styles.errorMessage}>
-                  <span>•</span> {validateMessages.password}
-                </p>
-              )}
-            </div>
+            <Input
+              label="Password"
+              type={isViewPassword ? 'text' : 'password'}
+              name="password"
+              value={loginData?.password || ''}
+              onChange={handleInputChange}
+              disabled={isLoading}
+              error={validateMessages?.password}
+              placeholder="Enter your password"
+              icon={Lock}
+              suffixIcon={isViewPassword ? EyeOff : Eye}
+              onSuffixClick={handleIsViewPassword}
+              className={`${styles.input} ${validateMessages?.password ? styles.inputError : ''}`}
+              labelClassName={styles.label}
+              wrapperClassName={styles.formGroup}
+              inputWrapperClassName={styles.inputWrapper}
+              iconClassName={styles.inputIcon}
+              suffixClassName={styles.togglePassword}
+              errorClassName={styles.errorMessage}
+            />
 
             <button type="submit" disabled={isLoading} className={styles.submitButton}>
               {isLoading && <Loader className={styles.buttonSpinner} />}

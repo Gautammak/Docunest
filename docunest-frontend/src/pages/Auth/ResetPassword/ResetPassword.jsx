@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import useResetPasswordHook from '../../../hooks/auth/resetPassword.hook';
+import Input from '../../../components/Input';
 import styles from './ResetPassword.module.css';
 
 export default function ResetPassword() {
@@ -94,64 +95,48 @@ export default function ResetPassword() {
           <p className={styles.subtitle}>Create a strong password for your account</p>
 
           <form onSubmit={handleSubmit} className={styles.form}>
-            {/* Old Password */}
-            <div className={styles.formGroup}>
-              <label className={styles.label}>Current Password</label>
-              <div className={styles.inputWrapper}>
-                <Lock className={styles.inputIcon} />
-                <input
-                  type={showPasswords.oldPassword ? 'text' : 'password'}
-                  name="oldPassword"
-                  value={formData.oldPassword}
-                  onChange={handleInputChange}
-                  disabled={isLoading}
-                  className={`${styles.input} ${errors.oldPassword ? styles.inputError : ''}`}
-                  placeholder="Enter your current password"
-                />
-                <button
-                  type="button"
-                  onClick={() => togglePasswordVisibility('oldPassword')}
-                  disabled={isLoading}
-                  className={styles.togglePassword}
-                >
-                  {showPasswords.oldPassword ? <EyeOff className={styles.icon} /> : <Eye className={styles.icon} />}
-                </button>
-              </div>
-              {errors.oldPassword && (
-                <p className={styles.errorMessage}>
-                  <span>•</span> {errors.oldPassword}
-                </p>
-              )}
-            </div>
+            <Input
+              label="Current Password"
+              type={showPasswords.oldPassword ? 'text' : 'password'}
+              name="oldPassword"
+              value={formData.oldPassword}
+              onChange={handleInputChange}
+              disabled={isLoading}
+              error={errors.oldPassword}
+              placeholder="Enter your current password"
+              icon={Lock}
+              suffixIcon={showPasswords.oldPassword ? EyeOff : Eye}
+              onSuffixClick={() => togglePasswordVisibility('oldPassword')}
+              className={`${styles.input} ${errors.oldPassword ? styles.inputError : ''}`}
+              labelClassName={styles.label}
+              wrapperClassName={styles.formGroup}
+              inputWrapperClassName={styles.inputWrapper}
+              iconClassName={styles.inputIcon}
+              suffixClassName={styles.togglePassword}
+              errorClassName={styles.errorMessage}
+            />
 
             {/* New Password */}
             <div className={styles.formGroup}>
-              <label className={styles.label}>New Password</label>
-              <div className={styles.inputWrapper}>
-                <Lock className={styles.inputIcon} />
-                <input
-                  type={showPasswords.newPassword ? 'text' : 'password'}
-                  name="newPassword"
-                  value={formData.newPassword}
-                  onChange={handleInputChange}
-                  disabled={isLoading}
-                  className={`${styles.input} ${errors.newPassword ? styles.inputError : ''}`}
-                  placeholder="Create a strong new password"
-                />
-                <button
-                  type="button"
-                  onClick={() => togglePasswordVisibility('newPassword')}
-                  disabled={isLoading}
-                  className={styles.togglePassword}
-                >
-                  {showPasswords.newPassword ? <EyeOff className={styles.icon} /> : <Eye className={styles.icon} />}
-                </button>
-              </div>
-              {errors.newPassword && (
-                <p className={styles.errorMessage}>
-                  <span>•</span> {errors.newPassword}
-                </p>
-              )}
+              <Input
+                label="New Password"
+                type={showPasswords.newPassword ? 'text' : 'password'}
+                name="newPassword"
+                value={formData.newPassword}
+                onChange={handleInputChange}
+                disabled={isLoading}
+                error={errors.newPassword}
+                placeholder="Create a strong new password"
+                icon={Lock}
+                suffixIcon={showPasswords.newPassword ? EyeOff : Eye}
+                onSuffixClick={() => togglePasswordVisibility('newPassword')}
+                className={`${styles.input} ${errors.newPassword ? styles.inputError : ''}`}
+                labelClassName={styles.label}
+                inputWrapperClassName={styles.inputWrapper}
+                iconClassName={styles.inputIcon}
+                suffixClassName={styles.togglePassword}
+                errorClassName={styles.errorMessage}
+              />
 
               {/* Password Strength Indicator */}
               <div className={styles.strengthBox}>
@@ -194,35 +179,26 @@ export default function ResetPassword() {
               </div>
             </div>
 
-            {/* Confirm Password */}
-            <div className={styles.formGroup}>
-              <label className={styles.label}>Confirm Password</label>
-              <div className={styles.inputWrapper}>
-                <Lock className={styles.inputIcon} />
-                <input
-                  type={showPasswords.confirmPassword ? 'text' : 'password'}
-                  name="confirmPassword"
-                  value={formData.confirmPassword}
-                  onChange={handleInputChange}
-                  disabled={isLoading}
-                  className={`${styles.input} ${errors.confirmPassword ? styles.inputError : ''}`}
-                  placeholder="Confirm your new password"
-                />
-                <button
-                  type="button"
-                  onClick={() => togglePasswordVisibility('confirmPassword')}
-                  disabled={isLoading}
-                  className={styles.togglePassword}
-                >
-                  {showPasswords.confirmPassword ? <EyeOff className={styles.icon} /> : <Eye className={styles.icon} />}
-                </button>
-              </div>
-              {errors.confirmPassword && (
-                <p className={styles.errorMessage}>
-                  <span>•</span> {errors.confirmPassword}
-                </p>
-              )}
-            </div>
+            <Input
+              label="Confirm Password"
+              type={showPasswords.confirmPassword ? 'text' : 'password'}
+              name="confirmPassword"
+              value={formData.confirmPassword}
+              onChange={handleInputChange}
+              disabled={isLoading}
+              error={errors.confirmPassword}
+              placeholder="Confirm your new password"
+              icon={Lock}
+              suffixIcon={showPasswords.confirmPassword ? EyeOff : Eye}
+              onSuffixClick={() => togglePasswordVisibility('confirmPassword')}
+              className={`${styles.input} ${errors.confirmPassword ? styles.inputError : ''}`}
+              labelClassName={styles.label}
+              wrapperClassName={styles.formGroup}
+              inputWrapperClassName={styles.inputWrapper}
+              iconClassName={styles.inputIcon}
+              suffixClassName={styles.togglePassword}
+              errorClassName={styles.errorMessage}
+            />
 
             <button type="submit" disabled={isLoading} className={styles.submitButton}>
               {isLoading && <Loader className={styles.buttonSpinner} />}

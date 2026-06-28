@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import { useDocumentsHook } from '../hooks/useDocumentsHook';
+import { useDocumentsHook } from '../hooks/Documents/documentsHooks';
 
 const DocumentContext = createContext(null);
 

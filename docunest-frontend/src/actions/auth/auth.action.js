@@ -1,4 +1,4 @@
-import apiClient from '../../axios/api/config';
+import apiClient from '../../axiosApi';
 
 const normalizeAuthError = (error, fallback) => {
   const data = error?.response?.data;

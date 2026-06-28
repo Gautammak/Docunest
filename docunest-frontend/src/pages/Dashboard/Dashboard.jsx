@@ -1,46 +1,9 @@
-import { useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
 import { FileText, Clock, CheckCircle, Archive, TrendingUp, Edit3, Loader } from 'lucide-react';
-import { getDocumentDashboardAPI } from '../actions/document/document.action';
-
-const emptyDashboard = {
-    stats: {
-        total: 0,
-        published: 0,
-        draft: 0,
-        archived: 0,
-    },
-    recentDocuments: [],
-    categories: [],
-};
+import useDashboardHook from '../../hooks/Dashboard/dashboardHooks';
 
 export default function Dashboard() {
-    const [dashboard, setDashboard] = useState(emptyDashboard);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState('');
+    const { dashboard, isLoading, error } = useDashboardHook();
     const { stats: dashboardStats, recentDocuments, categories } = dashboard;
-    useEffect(() => {
-        let isMounted = true;
-        const loadDashboard = async () => {
-            setIsLoading(true);
-            setError('');
-            const response = await getDocumentDashboardAPI();
-            if (!isMounted)
-                return;
-            if (response.success) {
-                setDashboard(response.data || emptyDashboard);
-            }
-            else {
-                setError(response.message || 'Failed to load dashboard');
-                toast.error(response.message || 'Failed to load dashboard');
-            }
-            setIsLoading(false);
-        };
-        loadDashboard();
-        return () => {
-            isMounted = false;
-        };
-    }, []);
     const stats = [
         { label: 'Total Documents', value: dashboardStats.total, icon: FileText, color: 'from-emerald-500 to-teal-500', bg: 'bg-emerald-500/10', iconColor: 'text-emerald-400' },
         { label: 'Published', value: dashboardStats.published, icon: CheckCircle, color: 'from-blue-500 to-cyan-500', bg: 'bg-blue-500/10', iconColor: 'text-blue-400' },

@@ -1,6 +1,7 @@
 import { BookOpen, Mail, Loader, ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import useForgotPasswordHook from '../../../hooks/auth/forgotPassword.hook';
+import Input from '../../../components/Input';
 import styles from './Forgot.module.css';
 
 export default function ForgotPassword() {
@@ -56,25 +57,22 @@ export default function ForgotPassword() {
           )}
 
           <form onSubmit={handleSubmit} className={styles.form}>
-            <div className={styles.formGroup}>
-              <label className={styles.label}>Email</label>
-              <div className={styles.inputWrapper}>
-                <Mail className={styles.inputIcon} />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={handleEmailChange}
-                  disabled={isLoading}
-                  className={`${styles.input} ${error ? styles.inputError : ''}`}
-                  placeholder="Enter your email"
-                />
-              </div>
-              {error && (
-                <p className={styles.errorMessage}>
-                  <span>•</span> {error}
-                </p>
-              )}
-            </div>
+            <Input
+              label="Email"
+              type="email"
+              value={email}
+              onChange={handleEmailChange}
+              disabled={isLoading}
+              error={error}
+              placeholder="Enter your email"
+              icon={Mail}
+              className={`${styles.input} ${error ? styles.inputError : ''}`}
+              labelClassName={styles.label}
+              wrapperClassName={styles.formGroup}
+              inputWrapperClassName={styles.inputWrapper}
+              iconClassName={styles.inputIcon}
+              errorClassName={styles.errorMessage}
+            />
 
             <button type="submit" disabled={isLoading} className={styles.submitButton}>
               {isLoading && <Loader className={styles.buttonSpinner} />}
